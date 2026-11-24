@@ -14,13 +14,28 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import Button from "@/components/ui/Button";
-import { navLinks } from "@/data/navigation";
+import { navLinks as defaultNavLinks } from "@/data/navigation";
+
+const freshNavLinks = [
+  { label: "Home", href: "/" },
+  { label: "Fresh Microgreens", href: "/fresh#microgreens" },
+  { label: "Our Growing Process", href: "/fresh#process" },
+  { label: "Why Verdantino", href: "/fresh#why-fresh" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isFresh = pathname.startsWith("/fresh");
+
+  const currentNavLinks = isFresh ? freshNavLinks : defaultNavLinks;
+  const ctaLabel = isFresh ? "Order Now" : "Explore Fresh";
+  const ctaHref = isFresh ? "/fresh#ordering-options" : "/fresh";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -44,14 +59,19 @@ export default function Header() {
         className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10 lg:px-14"
       >
         {/* Logo — tone="light" for pristine readability against forest green */}
-        <Logo tone="light" showTagline={true} />
+        <Logo
+          tone="light"
+          showTagline={true}
+          subBrand={isFresh ? "FRESH" : undefined}
+          href={isFresh ? "/fresh" : "/"}
+        />
 
         {/* Desktop navigation */}
         <ul
           className="hidden items-center gap-8 lg:flex"
           role="list"
         >
-          {navLinks.map((link) => (
+          {currentNavLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
@@ -67,11 +87,11 @@ export default function Header() {
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-3">
           <Button
-            href="/fresh"
+            href={ctaHref}
             variant="secondary"
             className="text-sm py-2.5 px-6 font-medium"
           >
-            Explore Fresh
+            {ctaLabel}
           </Button>
         </div>
 
@@ -99,7 +119,7 @@ export default function Header() {
           className="border-t border-white/10 bg-forest/98 px-6 pb-6 pt-4 lg:hidden animate-fade-in"
         >
           <ul className="flex flex-col gap-1" role="list">
-            {navLinks.map((link) => (
+            {currentNavLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -113,12 +133,12 @@ export default function Header() {
           </ul>
           <div className="mt-4 border-t border-white/10 pt-4">
             <Button
-              href="/fresh"
+              href={ctaHref}
               variant="secondary"
               className="w-full justify-center"
               onClick={handleNavClick}
             >
-              Explore Fresh
+              {ctaLabel}
             </Button>
           </div>
         </div>

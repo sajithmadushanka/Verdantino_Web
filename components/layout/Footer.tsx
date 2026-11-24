@@ -1,14 +1,7 @@
-/**
- * VERDANTINO — Site Footer
- *
- * Sections:
- * - Brand logo + tagline
- * - Explore links (all four categories)
- * - Company links (Mission, Ecosystem, Knowledge)
- * - Connect (social placeholders, contact placeholder, copyright)
- */
+"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { categories } from "@/data/categories";
 import { Facebook } from "lucide-react";
@@ -26,7 +19,7 @@ function TikTokIcon({ className }: { className?: string }) {
   );
 }
 
-// Social links — update hrefs when official accounts are confirmed
+// Social links — only show when actual URLs are configured
 const socials = [
   {
     label: "Facebook",
@@ -46,8 +39,22 @@ const companyLinks = [
   { label: "Knowledge", href: "#grower" },
 ];
 
+const freshLinks = [
+  { label: "Home", href: "/" },
+  { label: "Fresh Microgreens", href: "/fresh#microgreens" },
+  { label: "Our Growing Process", href: "/fresh#process" },
+  { label: "Why Verdantino", href: "/fresh#why-fresh" },
+];
+
+const orderLinks = [
+  { label: "Household Orders", href: "/fresh/order/home" },
+  { label: "Restaurant Orders", href: "/fresh/order/restaurant" },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
+  const pathname = usePathname();
+  const isFresh = pathname.startsWith("/fresh");
 
   return (
     <footer
@@ -65,53 +72,82 @@ export default function Footer() {
 
           {/* Brand column */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <Logo tone="light" showTagline={true} />
+            <Logo
+              tone="light"
+              showTagline={true}
+              subBrand={isFresh ? "FRESH" : undefined}
+              href={isFresh ? "/fresh" : "/"}
+            />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-              Growing a greener future through fresh food, knowledge and innovation.
+              {isFresh
+                ? "Fresh microgreens, thoughtfully cultivated for everyday meals and professional kitchens."
+                : "Growing a greener future through fresh food, knowledge and innovation."}
             </p>
           </div>
 
-          {/* Explore column */}
+          {/* Fresh / Explore column */}
           <div>
             <p className="mb-4 text-xs font-semibold tracking-[0.3em] uppercase text-white/40">
-              Explore
+              {isFresh ? "VERDANTINO FRESH" : "Explore"}
             </p>
             <ul className="flex flex-col gap-3" role="list">
-              {categories.map((cat) => (
-                <li key={cat.id}>
-                  {cat.href ? (
-                    <Link
-                      href={cat.href}
-                      className="text-sm text-white/70 transition-colors hover:text-white"
-                    >
-                      {cat.name}
-                    </Link>
-                  ) : (
-                    <span className="text-sm text-white/35 cursor-default">
-                      {cat.name}
-                    </span>
-                  )}
-                </li>
-              ))}
+              {isFresh
+                ? freshLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-white/70 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))
+                : categories.map((cat) => (
+                    <li key={cat.id}>
+                      {cat.href ? (
+                        <Link
+                          href={cat.href}
+                          className="text-sm text-white/70 transition-colors hover:text-white"
+                        >
+                          {cat.name}
+                        </Link>
+                      ) : (
+                        <span className="text-sm text-white/35 cursor-default">
+                          {cat.name}
+                        </span>
+                      )}
+                    </li>
+                  ))}
             </ul>
           </div>
 
-          {/* Company column */}
+          {/* Orders / Company column */}
           <div>
             <p className="mb-4 text-xs font-semibold tracking-[0.3em] uppercase text-white/40">
-              Company
+              {isFresh ? "Orders & Enquiries" : "Company"}
             </p>
             <ul className="flex flex-col gap-3" role="list">
-              {companyLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {isFresh
+                ? orderLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-white/70 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))
+                : companyLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-white/70 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
             </ul>
           </div>
 
@@ -136,7 +172,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            {/* Contact placeholder — update when contact details are confirmed */}
+            {/* Contact placeholder */}
             <p className="text-sm text-white/40 italic">
               Contact details coming soon.
             </p>
