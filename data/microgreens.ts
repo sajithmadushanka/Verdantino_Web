@@ -12,100 +12,120 @@ import type { MicrogreenProduct } from "@/types/microgreens";
 
 export const microgreens: MicrogreenProduct[] = [
   {
-    id: "red-amaranth",
-    slug: "red-amaranth",
-    name: "Red Amaranth",
+    id: "sweet-bean",
+    slug: "sweet-bean",
+    name: "Sweet Bean",
+    scientificName: "Vigna unguiculata",
+    description:
+      "Fresh bean microgreens with slender upright stems and soft, oval young leaves — mild, clean, and subtly sweet with a gentle legume character distinct from ordinary sprouts.",
+    image: "/images/fresh/sweet-bean-placeholder.svg",
+    status: "available",
+    packageSizes: [50],
+    taste: "Mild, clean, and gently sweet with a subtle fresh legume note.",
+    texture: "Soft, tender, and smooth with lightly succulent young stems.",
+    culinaryUses: [
+      "Delicate garnish for clear broths and light soups",
+      "Fresh layer in rice bowls and grain salads",
+      "Mild, clean topping for open-faced sandwiches and flatbreads",
+      "Gentle addition to stir-fried vegetables and noodle dishes",
+    ],
+    nutritionalHighlights: [
+      "Provides naturally occurring plant-based nutrients found in young legume greens.",
+      "Contributes a variety of naturally occurring minerals to the diet.",
+      "Offers a fresh, green way to add diversity to everyday meals.",
+    ],
+    storageInstructions:
+      "Keep refrigerated in a sealed container. Protect from excess moisture. Consume within 5–7 days of harvest for best freshness.",
+    featured: false,
+    growingNotes:
+      "Grown from been seed under controlled indoor conditions and harvested at the young true-leaf stage for its mild, fresh flavour and tender texture.",
+  },
+  {
+    id: "green-mustard",
+    slug: "green-mustard",
+    name: "Green Mustard",
+    scientificName: "Brassica juncea",
+    description:
+      "Vibrant, emerald-green mustard microgreens with slender upright stems and spade-shaped young leaves, delivering a characteristic mustard warmth and clean peppery bite.",
+    image: "/images/fresh/green-mustard-placeholder.svg",
+    status: "available",
+    packageSizes: [50],
+    taste: "Warm, distinctly mustardy, and pleasantly peppery — characteristic of the Brassica family.",
+    texture: "Crisp and firm with a satisfying snap.",
+    culinaryUses: [
+      "Bold, peppery garnish for cold cuts and charcuterie boards",
+      "Flavour-forward addition to mixed green salads",
+      "Sharp, lively topping for burgers, wraps, and flatbreads",
+      "Accent green for cheese plates and grain bowls",
+    ],
+    nutritionalHighlights: [
+      "Contains naturally occurring glucosinolates, characteristic compounds of the mustard family.",
+      "Provides plant pigments including chlorophyll and carotenoids.",
+      "Offers naturally occurring vitamins and minerals found in leafy greens.",
+    ],
+    storageInstructions:
+      "Keep refrigerated in a sealed container. Keep leaves dry and wash gently only immediately before serving. Best enjoyed within 5–7 days.",
+    featured: false,
+    growingNotes:
+      "Cultivated from mustard seed in a controlled indoor growing environment and harvested at the young microgreen stage to capture its characteristic mustard aroma and peppery flavour.",
+  },
+  {
+    id: "ruby-amaranth",
+    slug: "ruby-amaranth",
+    name: "Ruby Amaranth",
     scientificName: "Amaranthus tricolor",
     description:
-      "Vibrant magenta stems and delicate, velvety green-to-red leaves that bring striking visual contrast and subtle earthy sweetness to any culinary creation.",
-    image: "/images/fresh/red-amaranth-placeholder.svg",
+      "Striking red amaranth microgreens with vivid ruby-to-magenta stems and soft, velvety leaves shading from green to deep red-purple — visually dramatic and gently earthy in flavour.",
+    image: "/images/fresh/ruby-amaranth-placeholder.svg",
     status: "available",
-    packageSizes: [100],
-    taste: "Mild, earthy, delicate spinach-like undertones with a gentle sweetness.",
-    texture: "Tender, soft, and delicate with a melt-in-mouth finish.",
+    packageSizes: [50],
+    taste: "Mild, earthy, and delicately sweet with subtle spinach-like undertones.",
+    texture: "Tender and soft with a smooth, melt-in-mouth leaf quality.",
     culinaryUses: [
-      "Vibrant accent garnish for seafood and poultry",
-      "Colourful lift in mixed botanical salads",
-      "Artisan open-faced sandwiches and sourdough toasts",
-      "Fine finishing for warm grain bowls and puréed soups",
+      "Visually striking garnish for fine-dining plated dishes",
+      "Colourful lift in botanical salads and spring mixes",
+      "Accent on artisan open-faced sandwiches and gourmet toasts",
+      "Elegant finishing touch for warm grain bowls and chilled soups",
+    ],
+    nutritionalHighlights: [
+      "Contains naturally occurring plant pigments responsible for its distinctive red-purple colouring.",
+      "Provides plant compounds including carotenoids and chlorophyll.",
+      "Adds colourful, nutrient-containing leafy greens to everyday meals.",
     ],
     storageInstructions:
-      "Keep refrigerated between 2°C – 5°C in the sealed container. Keep dry and wash gently only immediately prior to serving. Peak freshness within 5–7 days.",
+      "Keep refrigerated between 2°C – 5°C in a sealed container. Keep dry and wash gently only immediately prior to serving. Best enjoyed within 5–7 days.",
     featured: true,
     growingNotes:
-      "Cultivated with careful light cycle management to encourage intense natural anthocyanin pigment in the stems.",
+      "Grown under carefully managed light conditions that support the natural betalain pigmentation responsible for the vivid ruby-to-magenta colouring in the stems and leaves.",
   },
   {
-    id: "sunflower",
-    slug: "sunflower",
-    name: "Sunflower",
-    scientificName: "Helianthus annuus",
+    id: "emerald-fenugreek",
+    slug: "emerald-fenugreek",
+    name: "Emerald Fenugreek",
+    scientificName: "Trigonella foenum-graecum",
     description:
-      "Substantial, succulent microgreens with plump cotyledons and crisp stems, offering an irresistibly rich, nutty flavour and satisfying crunch.",
-    image: "/images/fresh/sunflower-placeholder.svg",
+      "Fresh fenugreek microgreens with rounded, vivid green trifoliate leaves and slender upright stems, carrying the characteristic warm, slightly bitter aroma and mild maple-like undertone of fenugreek.",
+    image: "/images/fresh/emerald-fenugreek-placeholder.svg",
     status: "available",
-    packageSizes: [100],
-    taste: "Pleasantly nutty, rich, and reminiscent of freshly cracked raw sunflower seeds.",
-    texture: "Crisp, juicy, and succulent with a robust bite.",
+    packageSizes: [50],
+    taste: "Warm, mildly bitter, and gently aromatic with a characteristic fenugreek note and subtle sweetness.",
+    texture: "Tender and lightly firm with a pleasant, fresh bite.",
     culinaryUses: [
-      "Hearty base or volume booster for raw salads",
-      "Fresh green crunch in gourmet wraps and burgers",
-      "Handcrafted pestos and blended green dressings",
-      "Quick topping on avocado toasts and egg dishes",
+      "Aromatic garnish for lentil dishes, dahls, and spiced rice",
+      "Fresh herbal accent on flatbreads and stuffed wraps",
+      "Flavourful addition to grain salads and legume bowls",
+      "Distinctive finishing green for south Asian-inspired preparations",
+    ],
+    nutritionalHighlights: [
+      "Provides naturally occurring plant protein found in young fenugreek greens.",
+      "Contains vitamin C and naturally occurring minerals, including potassium.",
+      "Offers a distinctive source of plant-derived nutrients for everyday meals.",
     ],
     storageInstructions:
-      "Store chilled in a well-ventilated container in your refrigerator crisper drawer. Best enjoyed within 7–10 days.",
+      "Refrigerate in a sealed container. Protect from excess moisture. Consume within 5–7 days. The characteristic aroma of fenugreek is natural and intensifies as the microgreens mature.",
     featured: false,
     growingNotes:
-      "Grown from high-germination seed lots with controlled humidity to ensure juicy, tender stems.",
-  },
-  {
-    id: "mung-bean",
-    slug: "mung-bean",
-    name: "Mung Bean",
-    scientificName: "Vigna radiata",
-    description:
-      "Clean, crisp microgreens with delicate leaves and upright pale stems, delivering pristine refreshment and pleasant garden-fresh crunch.",
-    image: "/images/fresh/mung-bean-placeholder.svg",
-    status: "available",
-    packageSizes: [100],
-    taste: "Clean, sweet, mildly grassy, and exceptionally refreshing.",
-    texture: "Crisp, snappy, and light.",
-    culinaryUses: [
-      "Finishing touch on warm noodle bowls and broths",
-      "Crisp freshness in summer rolls and rice paper wraps",
-      "Quick toss in light Asian-inspired salads",
-      "Subtle crunch folded into omelettes or rice dishes",
-    ],
-    storageInstructions:
-      "Refrigerate in original sealed packaging. Protect from excess moisture. Consume within 5–7 days.",
-    featured: false,
-    growingNotes:
-      "Harvested precisely when young leaves unfold for optimal crispness and tenderness.",
-  },
-  {
-    id: "pea-shoots",
-    slug: "pea-shoots",
-    name: "Pea Shoots",
-    scientificName: "Pisum sativum",
-    description:
-      "Graceful tender shoots with delicate curling tendrils and emerald leaves, boasting the unmistakably sweet, fresh flavour of garden-plucked spring peas.",
-    image: "/images/fresh/pea-shoots-placeholder.svg",
-    status: "available",
-    packageSizes: [100],
-    taste: "Naturally sweet and bursting with fresh garden-pea flavour.",
-    texture: "Tender, succulent leaves with crisp, delicate tendrils.",
-    culinaryUses: [
-      "Elegant garnish for handmade pastas and risottos",
-      "Lightly wilted alongside seared scallops or fish",
-      "Fresh, curly contrast atop spring vegetable salads",
-      "Layered into artisan deli sandwiches and bagels",
-    ],
-    storageInstructions:
-      "Store refrigerated in a breathable container. Avoid crushing delicate tendrils. Peak freshness within 6–8 days.",
-    featured: false,
-    growingNotes:
-      "Grown with balanced air circulation to cultivate sturdy yet tender tendrils.",
+      "Cultivated from fenugreek seed in a clean indoor environment and harvested at the young cotyledon to first true leaf stage, when the distinctive aroma and mild bitterness are at a pleasant balance.",
   },
 ];
 

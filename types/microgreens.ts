@@ -17,6 +17,7 @@ export interface MicrogreenProduct {
   taste?: string;
   texture?: string;
   culinaryUses?: string[];
+  nutritionalHighlights?: string[];
   storageInstructions?: string;
   featured?: boolean;
   growingNotes?: string;

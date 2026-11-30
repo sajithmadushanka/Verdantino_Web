@@ -1,4 +1,4 @@
-import { Utensils, Refrigerator, Sparkles, Sprout } from "lucide-react";
+import { Utensils, Refrigerator, Sparkles, Sprout, Heart } from "lucide-react";
 import type { MicrogreenProduct } from "@/types/microgreens";
 
 interface ProductInformationProps {
@@ -9,7 +9,7 @@ export default function ProductInformation({ product }: ProductInformationProps)
   return (
     <section aria-label="Product Specifications" className="bg-mist py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Taste & Texture Card */}
           {(product.taste || product.texture) && (
             <div className="flex flex-col rounded-2xl border border-border bg-white p-7 shadow-sm">
@@ -71,9 +71,36 @@ export default function ProductInformation({ product }: ProductInformationProps)
             </div>
           )}
 
+          {/* Nutritional Highlights Card */}
+          {product.nutritionalHighlights && product.nutritionalHighlights.length > 0 && (
+            <div className="flex flex-col rounded-2xl border border-border bg-white p-7 shadow-sm">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-canvas text-forest">
+                <Heart className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="font-serif text-xl font-medium text-ink">
+                Nutritional Highlights
+              </h3>
+              <p className="mt-1 text-xs text-muted">
+                Plant nutrients &amp; variety
+              </p>
+
+              <ul className="mt-4 space-y-2.5" role="list">
+                {product.nutritionalHighlights.map((point, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm text-muted"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Storage & Shelf Life Card */}
           {product.storageInstructions && (
-            <div className="flex flex-col rounded-2xl border border-border bg-white p-7 shadow-sm md:col-span-2 lg:col-span-1">
+            <div className="flex flex-col rounded-2xl border border-border bg-white p-7 shadow-sm">
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-canvas text-forest">
                 <Refrigerator className="h-5 w-5" aria-hidden="true" />
               </div>

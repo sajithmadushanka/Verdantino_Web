@@ -21,7 +21,7 @@ export default function FeaturedMicrogreen({ product }: FeaturedMicrogreenProps)
             <div className="relative aspect-[4/3] w-full bg-canvas sm:aspect-[16/10] lg:col-span-6 lg:h-full lg:min-h-[460px]">
               <Image
                 src={product.image}
-                alt="Macro close-up of fresh Red Amaranth microgreens with crimson stems"
+                alt={`Fresh ${product.name} microgreens`}
                 fill
                 className="object-cover"
               />
@@ -38,7 +38,7 @@ export default function FeaturedMicrogreen({ product }: FeaturedMicrogreenProps)
               </p>
 
               <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl lg:text-5xl">
-                Meet Red Amaranth.
+                Meet {product.name}.
               </h2>
 
               {product.scientificName && (
@@ -48,29 +48,31 @@ export default function FeaturedMicrogreen({ product }: FeaturedMicrogreenProps)
               )}
 
               <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-                Discover the vibrant appearance and distinctive character of Red
-                Amaranth microgreens. A colourful addition to salads,
-                sandwiches and beautifully prepared dishes.
+                {product.description}
               </p>
 
               {/* Characteristics highlights */}
               <div className="my-6 grid grid-cols-2 gap-4 border-y border-border py-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                    Taste Profile
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-ink">
-                    Earthy &amp; mild spinach sweetness
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                    Visual Character
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-ink">
-                    Vivid crimson stems &amp; soft leaves
-                  </p>
-                </div>
+                {product.taste && (
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      Taste Profile
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-ink">
+                      {product.taste}
+                    </p>
+                  </div>
+                )}
+                {product.texture && (
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      Texture
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-ink">
+                      {product.texture}
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Action */}
@@ -80,7 +82,7 @@ export default function FeaturedMicrogreen({ product }: FeaturedMicrogreenProps)
                   variant="primary"
                   className="py-3 px-8 text-sm font-semibold"
                 >
-                  <span>Discover Red Amaranth</span>
+                  <span>Discover {product.name}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Link
@@ -97,3 +99,4 @@ export default function FeaturedMicrogreen({ product }: FeaturedMicrogreenProps)
     </section>
   );
 }
+
