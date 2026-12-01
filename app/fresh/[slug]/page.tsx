@@ -36,6 +36,7 @@ export function generateMetadata({ params }: ProductPageProps): Metadata {
     description: product.description,
     keywords: [
       product.name,
+      product.subtitle ?? "",
       product.scientificName ?? "",
       "fresh microgreens",
       "VERDANTINO FRESH",

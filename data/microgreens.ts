@@ -163,6 +163,54 @@ export const microgreens: MicrogreenProduct[] = [
       "Grown under carefully managed blackout and light conditions to encourage strong stem development and healthy green leaf formation. Harvested young for a tender texture and fresh flavour.",
   },
 
+  {
+    id: "salad-mix",
+    slug: "salad-mix",
+    name: "Salad Mix",
+    subtitle: "5-Variety Microgreens Mix",
+    category: "VERDANTINO FRESH",
+    description:
+      "Discover a vibrant combination of five distinctive microgreen varieties in one fresh mix. Featuring Emerald Fenugreek, Sweet Bean, Purple Mustard, Ruby Amaranth, and Golden Bean, Salad Mix brings together diverse natural colours, delicate textures, and distinctive flavour profiles. A versatile addition to fresh salads, sandwiches, wraps, grain bowls, and everyday meals.",
+    image: "/images/fresh/salad-mix-placeholder.svg",
+    status: "available",
+    packageSizes: [50],
+    includedVarietyIds: [
+      "emerald-fenugreek",
+      "sweet-bean",
+      "purple-mustard",
+      "ruby-amaranth",
+      "golden-bean",
+    ],
+    highlights: [
+      "Five distinctive microgreen varieties in one mix.",
+      "A colourful combination of natural botanical tones.",
+      "Diverse flavours and textures.",
+      "Freshly cultivated in a controlled indoor growing environment.",
+      "Versatile for salads and everyday culinary creations.",
+    ],
+    taste:
+      "A diverse flavour experience combining the characteristic flavours of five different microgreen varieties, from mild and fresh notes to distinctive peppery and earthy characteristics.",
+    texture:
+      "A varied combination of tender leaves, delicate shoots, and crisp young stems.",
+    culinaryUses: [
+      "Fresh garden salads and mixed green salads.",
+      "Sandwiches, burgers, and wraps.",
+      "Grain bowls and nourishing lunch bowls.",
+      "Colourful garnishes for savoury dishes.",
+      "Fresh toppings for avocado toast and other everyday meals.",
+    ],
+    nutritionalHighlights: [
+      "Provides a diverse combination of naturally occurring plant compounds.",
+      "Contains naturally occurring vitamins and minerals found in microgreens.",
+      "Combines different botanical varieties with distinct nutritional characteristics.",
+    ],
+    storageInstructions:
+      "Keep refrigerated between 2°C – 5°C in a sealed container. Keep leaves dry and wash gently only immediately before serving. Best enjoyed within 5–7 days.",
+    featured: false,
+    growingNotes:
+      "Cultivated in a controlled indoor growing environment and harvested fresh at the microgreen stage across all five included varieties.",
+  },
+
 ];
 
 export function getAllMicrogreens(): MicrogreenProduct[] {
@@ -179,4 +227,13 @@ export function getFeaturedMicrogreen(): MicrogreenProduct {
 
 export function getRelatedMicrogreens(slug: string, limit = 3): MicrogreenProduct[] {
   return microgreens.filter((item) => item.slug !== slug).slice(0, limit);
+}
+
+export function getIncludedVarieties(product: MicrogreenProduct): MicrogreenProduct[] {
+  if (!product.includedVarietyIds || product.includedVarietyIds.length === 0) {
+    return [];
+  }
+  return product.includedVarietyIds
+    .map((id) => microgreens.find((item) => item.id === id))
+    .filter((item): item is MicrogreenProduct => Boolean(item));
 }

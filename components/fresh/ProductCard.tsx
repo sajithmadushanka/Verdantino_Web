@@ -59,15 +59,21 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        {/* Title & Scientific Name */}
+        {/* Title & Subtitle / Scientific Name */}
         <div className="mb-2">
           <h3 className="font-serif text-2xl font-medium text-ink transition-colors group-hover:text-primary">
             <Link href={`/fresh/${product.slug}`}>{product.name}</Link>
           </h3>
-          {product.scientificName && (
-            <p className="text-xs italic text-muted">
-              {product.scientificName}
+          {product.subtitle ? (
+            <p className="text-xs font-medium text-primary">
+              {product.subtitle}
             </p>
+          ) : (
+            product.scientificName && (
+              <p className="text-xs italic text-muted">
+                {product.scientificName}
+              </p>
+            )
           )}
         </div>
 

@@ -79,17 +79,23 @@ export default function ProductHero({ product }: ProductHeroProps) {
           {/* Product Overview & Purchase Action Column */}
           <div className="flex flex-col lg:col-span-5">
             <p className="text-xs font-semibold tracking-[0.3em] uppercase text-primary">
-              VERDANTINO MICROGREENS
+              {product.category ?? "VERDANTINO MICROGREENS"}
             </p>
 
             <h1 className="mt-2 font-serif text-3xl font-medium text-ink sm:text-4xl lg:text-5xl">
               {product.name}
             </h1>
 
-            {product.scientificName && (
-              <p className="mt-1 text-sm italic text-muted">
-                {product.scientificName}
+            {product.subtitle ? (
+              <p className="mt-1 text-sm font-medium text-primary">
+                {product.subtitle}
               </p>
+            ) : (
+              product.scientificName && (
+                <p className="mt-1 text-sm italic text-muted">
+                  {product.scientificName}
+                </p>
+              )
             )}
 
             <p className="mt-5 text-base leading-relaxed text-muted">
