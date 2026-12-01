@@ -40,35 +40,39 @@ export const microgreens: MicrogreenProduct[] = [
     growingNotes:
       "Grown from been seed under controlled indoor conditions and harvested at the young true-leaf stage for its mild, fresh flavour and tender texture.",
   },
+
   {
-    id: "green-mustard",
-    slug: "green-mustard",
-    name: "Green Mustard",
+    id: "purple-mustard",
+    slug: "purple-mustard",
+    name: "Purple Mustard",
     scientificName: "Brassica juncea",
     description:
-      "Vibrant, emerald-green mustard microgreens with slender upright stems and spade-shaped young leaves, delivering a characteristic mustard warmth and clean peppery bite.",
-    image: "/images/fresh/green-mustard-placeholder.svg",
+      "Distinctive purple-toned mustard microgreens featuring rich burgundy stems and delicate purple-tinged cotyledons with subtle green edges. Their vibrant appearance is complemented by a characteristic mustard warmth and clean, peppery bite.",
+    image: "/images/fresh/purple-mustard-placeholder.svg",
     status: "available",
     packageSizes: [50],
-    taste: "Warm, distinctly mustardy, and pleasantly peppery — characteristic of the Brassica family.",
-    texture: "Crisp and firm with a satisfying snap.",
+    taste:
+      "Bold, pleasantly peppery, and distinctly mustardy, delivering a lively warmth characteristic of the mustard family.",
+    texture:
+      "Tender yet crisp, with delicate leaves and succulent young stems.",
     culinaryUses: [
-      "Bold, peppery garnish for cold cuts and charcuterie boards",
-      "Flavour-forward addition to mixed green salads",
-      "Sharp, lively topping for burgers, wraps, and flatbreads",
-      "Accent green for cheese plates and grain bowls",
+      "Striking colourful garnish for salads and charcuterie boards",
+      "Peppery addition to fresh salads and mixed greens",
+      "Vibrant topping for burgers, sandwiches, wraps, and flatbreads",
+      "Colourful accent for grain bowls, cheese plates, and savoury dishes",
     ],
     nutritionalHighlights: [
-      "Contains naturally occurring glucosinolates, characteristic compounds of the mustard family.",
-      "Provides plant pigments including chlorophyll and carotenoids.",
-      "Offers naturally occurring vitamins and minerals found in leafy greens.",
+      "Contains naturally occurring glucosinolates, characteristic bioactive compounds of the mustard family.",
+      "Features naturally occurring plant pigments responsible for its distinctive purple coloration.",
+      "Provides naturally occurring vitamins, minerals, and other beneficial plant compounds found in leafy greens.",
     ],
     storageInstructions:
       "Keep refrigerated in a sealed container. Keep leaves dry and wash gently only immediately before serving. Best enjoyed within 5–7 days.",
     featured: false,
     growingNotes:
-      "Cultivated from mustard seed in a controlled indoor growing environment and harvested at the young microgreen stage to capture its characteristic mustard aroma and peppery flavour.",
+      "Cultivated from Brassica juncea mustard seeds in a controlled indoor growing environment. Harvested at the young microgreen stage to preserve its delicate purple-toned foliage, fresh mustard aroma, and characteristic peppery flavour.",
   },
+
   {
     id: "ruby-amaranth",
     slug: "ruby-amaranth",
@@ -127,6 +131,38 @@ export const microgreens: MicrogreenProduct[] = [
     growingNotes:
       "Cultivated from fenugreek seed in a clean indoor environment and harvested at the young cotyledon to first true leaf stage, when the distinctive aroma and mild bitterness are at a pleasant balance.",
   },
+
+  {
+    id: "golden-bean",
+    slug: "golden-bean",
+    name: "Golden Bean",
+    scientificName: "Vigna radiata",
+    description:
+      "Fresh green gram microgreens featuring vibrant green stems and delicate, softly opened leaves — offering a mild, subtly sweet flavour with gentle nutty undertones and a tender, succulent texture.",
+    image: "/images/fresh/golden-bean-placeholder.svg",
+    status: "available",
+    packageSizes: [50],
+    taste: "Mild, fresh, and subtly sweet with delicate nutty undertones.",
+    texture: "Tender, juicy stems with soft leaves and a lightly crisp bite.",
+    culinaryUses: [
+      "Fresh addition to botanical salads and seasonal greens",
+      "Nutritious topping for rice bowls, noodles, and grain dishes",
+      "Fresh garnish for sandwiches, wraps, and artisan toasts",
+      "Finishing touch for stir-fries and savoury vegetable dishes",
+    ],
+    nutritionalHighlights: [
+      "Provides plant-based protein as part of a balanced diet.",
+      "Contains naturally occurring vitamins and minerals.",
+      "Provides dietary fibre and beneficial plant compounds.",
+      "Adds fresh, nutrient-containing greens to everyday meals.",
+    ],
+    storageInstructions:
+      "Keep refrigerated between 2°C – 5°C in a sealed container. Keep dry and wash gently only immediately prior to serving. Best enjoyed within 5–7 days.",
+    featured: false,
+    growingNotes:
+      "Grown under carefully managed blackout and light conditions to encourage strong stem development and healthy green leaf formation. Harvested young for a tender texture and fresh flavour.",
+  },
+
 ];
 
 export function getAllMicrogreens(): MicrogreenProduct[] {

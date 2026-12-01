@@ -9,7 +9,8 @@
  * 05 Why VERDANTINO  → components/home/WhyVerdantino.tsx
  * 06 Grower CTA      → components/home/GrowerCTA.tsx
  * 07 Final CTA       → components/home/FinalCTA.tsx
- * 08 Footer          → components/layout/Footer.tsx  (rendered in layout)
+ * 08 Newsletter      → components/home/Newsletter.tsx
+ * 09 Footer          → components/layout/Footer.tsx  (rendered in layout)
  */
 
 import Hero from "@/components/home/Hero";
@@ -18,6 +19,7 @@ import Ecosystem from "@/components/home/Ecosystem";
 import WhyVerdantino from "@/components/home/WhyVerdantino";
 import GrowerCTA from "@/components/home/GrowerCTA";
 import FinalCTA from "@/components/home/FinalCTA";
+import Newsletter from "@/components/home/Newsletter";
 
 export default function HomePage() {
   return (
@@ -28,6 +30,7 @@ export default function HomePage() {
       <WhyVerdantino />
       <GrowerCTA />
       <FinalCTA />
+      <Newsletter />
     </main>
   );
 }
