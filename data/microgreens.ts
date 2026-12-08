@@ -18,7 +18,7 @@ export const microgreens: MicrogreenProduct[] = [
     scientificName: "Vigna unguiculata",
     description:
       "Fresh bean microgreens with slender upright stems and soft, oval young leaves — mild, clean, and subtly sweet with a gentle legume character distinct from ordinary sprouts.",
-    image: "/images/fresh/sweet-bean-placeholder.svg",
+    image: "/images/fresh/product/sweet-been-product-img.png",
     status: "available",
     packageSizes: [50],
     taste: "Mild, clean, and gently sweet with a subtle fresh legume note.",
@@ -48,7 +48,7 @@ export const microgreens: MicrogreenProduct[] = [
     scientificName: "Brassica juncea",
     description:
       "Distinctive purple-toned mustard microgreens featuring rich burgundy stems and delicate purple-tinged cotyledons with subtle green edges. Their vibrant appearance is complemented by a characteristic mustard warmth and clean, peppery bite.",
-    image: "/images/fresh/purple-mustard-placeholder.svg",
+    image: "/images/fresh/product/mustard-product-img.png",
     status: "available",
     packageSizes: [50],
     taste:
@@ -80,7 +80,7 @@ export const microgreens: MicrogreenProduct[] = [
     scientificName: "Amaranthus tricolor",
     description:
       "Striking red amaranth microgreens with vivid ruby-to-magenta stems and soft, velvety leaves shading from green to deep red-purple — visually dramatic and gently earthy in flavour.",
-    image: "/images/fresh/ruby-amaranth-placeholder.svg",
+    image: "/images/fresh/product/amaranth-product-img.png",
     status: "available",
     packageSizes: [50],
     taste: "Mild, earthy, and delicately sweet with subtle spinach-like undertones.",
@@ -109,7 +109,7 @@ export const microgreens: MicrogreenProduct[] = [
     scientificName: "Trigonella foenum-graecum",
     description:
       "Fresh fenugreek microgreens with rounded, vivid green trifoliate leaves and slender upright stems, carrying the characteristic warm, slightly bitter aroma and mild maple-like undertone of fenugreek.",
-    image: "/images/fresh/emerald-fenugreek-placeholder.svg",
+    image: "/images/fresh/product/fenugreek-product-img.png",
     status: "available",
     packageSizes: [50],
     taste: "Warm, mildly bitter, and gently aromatic with a characteristic fenugreek note and subtle sweetness.",
@@ -139,7 +139,7 @@ export const microgreens: MicrogreenProduct[] = [
     scientificName: "Vigna radiata",
     description:
       "Fresh green gram microgreens featuring vibrant green stems and delicate, softly opened leaves — offering a mild, subtly sweet flavour with gentle nutty undertones and a tender, succulent texture.",
-    image: "/images/fresh/golden-bean-placeholder.svg",
+    image: "/images/fresh/product/golden-been-product-img.png",
     status: "available",
     packageSizes: [50],
     taste: "Mild, fresh, and subtly sweet with delicate nutty undertones.",
@@ -167,48 +167,53 @@ export const microgreens: MicrogreenProduct[] = [
     id: "salad-mix",
     slug: "salad-mix",
     name: "Salad Mix",
-    subtitle: "5-Variety Microgreens Mix",
+    subtitle: "Seasonal Microgreens Blend",
     category: "VERDANTINO FRESH",
     description:
-      "Discover a vibrant combination of five distinctive microgreen varieties in one fresh mix. Featuring Emerald Fenugreek, Sweet Bean, Purple Mustard, Ruby Amaranth, and Golden Bean, Salad Mix brings together diverse natural colours, delicate textures, and distinctive flavour profiles. A versatile addition to fresh salads, sandwiches, wraps, grain bowls, and everyday meals.",
-    image: "/images/fresh/salad-mix-placeholder.svg",
+      "Discover a vibrant selection of freshly harvested microgreens in one convenient mix. Each batch features a carefully selected combination of varieties, bringing together diverse natural colours, delicate textures, and distinctive flavour profiles. Our rotating seasonal blend offers a fresh and versatile addition to salads, sandwiches, wraps, grain bowls, and everyday meals. The varieties included may change depending on seasonal availability and harvest conditions.",
+    image: "/images/fresh/product/salad-mix-product-img.png",
     status: "available",
     packageSizes: [50],
-    includedVarietyIds: [
-      "emerald-fenugreek",
-      "sweet-bean",
-      "purple-mustard",
-      "ruby-amaranth",
-      "golden-bean",
-    ],
+    seasonalSelection: {
+      heading: "Seasonal Selection",
+      subtitle:
+        "A rotating selection of fresh microgreens, chosen according to availability.",
+      points: [
+        "Carefully Selected Varieties",
+        "Freshly Harvested",
+        "Naturally Diverse Colours",
+        "Changing Seasonal Combinations",
+      ],
+      note: "A rotating selection of freshly harvested microgreens, bringing together natural colours, distinctive flavours, and diverse textures. The combination may vary between batches based on cultivation progress, harvest availability, and quality.",
+    },
     highlights: [
-      "Five distinctive microgreen varieties in one mix.",
+      "A rotating selection of fresh microgreens.",
       "A colourful combination of natural botanical tones.",
       "Diverse flavours and textures.",
       "Freshly cultivated in a controlled indoor growing environment.",
       "Versatile for salads and everyday culinary creations.",
     ],
     taste:
-      "A diverse flavour experience combining the characteristic flavours of five different microgreen varieties, from mild and fresh notes to distinctive peppery and earthy characteristics.",
+      "An evolving flavour experience combining the distinctive characteristics of the microgreens selected for each seasonal batch, from mild and fresh notes to peppery and earthy characteristics.",
     texture:
-      "A varied combination of tender leaves, delicate shoots, and crisp young stems.",
+      "A varied combination of delicate shoots, tender leaves, and crisp young stems, offering an interesting texture in every serving.",
     culinaryUses: [
       "Fresh garden salads and mixed green salads.",
       "Sandwiches, burgers, and wraps.",
       "Grain bowls and nourishing lunch bowls.",
       "Colourful garnishes for savoury dishes.",
-      "Fresh toppings for avocado toast and other everyday meals.",
+      "Fresh toppings for avocado toast and everyday meals.",
     ],
     nutritionalHighlights: [
       "Provides a diverse combination of naturally occurring plant compounds.",
       "Contains naturally occurring vitamins and minerals found in microgreens.",
-      "Combines different botanical varieties with distinct nutritional characteristics.",
+      "Combines different botanical varieties with their own nutritional characteristics.",
     ],
     storageInstructions:
       "Keep refrigerated between 2°C – 5°C in a sealed container. Keep leaves dry and wash gently only immediately before serving. Best enjoyed within 5–7 days.",
     featured: false,
     growingNotes:
-      "Cultivated in a controlled indoor growing environment and harvested fresh at the microgreen stage across all five included varieties.",
+      "Carefully cultivated in a controlled indoor growing environment and harvested fresh at the microgreen stage. Each seasonal blend is prepared using varieties available at their optimal harvest stage.",
   },
 
 ];
@@ -226,14 +231,19 @@ export function getFeaturedMicrogreen(): MicrogreenProduct {
 }
 
 export function getRelatedMicrogreens(slug: string, limit = 3): MicrogreenProduct[] {
-  return microgreens.filter((item) => item.slug !== slug).slice(0, limit);
-}
+  if (limit <= 0) return [];
 
-export function getIncludedVarieties(product: MicrogreenProduct): MicrogreenProduct[] {
-  if (!product.includedVarietyIds || product.includedVarietyIds.length === 0) {
-    return [];
+  const currentIndex = microgreens.findIndex((item) => item.slug === slug);
+  const rotated =
+    currentIndex >= 0
+      ? [...microgreens.slice(currentIndex + 1), ...microgreens.slice(0, currentIndex)]
+      : microgreens.filter((item) => item.slug !== slug);
+
+  const mix = rotated.find((item) => item.slug === "salad-mix");
+  if (!mix || limit >= rotated.length) {
+    return rotated.slice(0, limit);
   }
-  return product.includedVarietyIds
-    .map((id) => microgreens.find((item) => item.id === id))
-    .filter((item): item is MicrogreenProduct => Boolean(item));
+
+  const rotatedOthers = rotated.filter((item) => item.slug !== "salad-mix");
+  return [...rotatedOthers.slice(0, limit - 1), mix];
 }

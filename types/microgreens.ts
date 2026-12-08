@@ -16,7 +16,12 @@ export interface MicrogreenProduct {
   status: ProductStatus;
   price?: number; // Optional: price in currency units, e.g. per 100g
   packageSizes?: number[]; // Available package sizes in grams, e.g. [100]
-  includedVarietyIds?: string[]; // References existing MicrogreenProduct IDs for mixes
+  seasonalSelection?: {
+    heading: string;
+    subtitle: string;
+    points: string[];
+    note?: string;
+  };
   highlights?: string[];
   taste?: string;
   texture?: string;
