@@ -10,6 +10,7 @@
  */
 
 import Link from "next/link";
+import Image from "next/image";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { ArrowRight } from "lucide-react";
 import type { Category } from "@/types";
@@ -30,28 +31,25 @@ export default function CategoryCard({ category }: CategoryCardProps) {
       }`}
       aria-label={`${category.name} — ${isAvailable ? "Available now" : "Coming soon"}`}
     >
-      {/* Category image */}
-      {/*
-        Image: category photography placeholder
-        Replace ImagePlaceholder with:
+      {/* Category image — render real photography for available categories, placeholder until coming-soon assets exist */}
+      <div className="relative overflow-hidden">
+        {isAvailable ? (
           <div className="relative aspect-[4/3] overflow-hidden">
             <Image
-              src={category.imagePath}  ← update this path in data/categories.ts
+              src={category.imagePath}
               alt={category.imageAlt}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-103"
+              sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </div>
-        Suggested image dimensions: 800×600px minimum
-      */}
-      <div className="relative overflow-hidden">
-        <ImagePlaceholder
-          label={`${category.shortName} — Photography`}
-          aspectRatio="4/3"
-          className={`transition-opacity duration-300 ${
-            isAvailable ? "opacity-100" : "opacity-60"
-          }`}
-        />
+        ) : (
+          <ImagePlaceholder
+            label={`${category.shortName} — Photography`}
+            aspectRatio="4/3"
+            className="opacity-60 transition-opacity duration-300"
+          />
+        )}
         {/* Status badge */}
         <div className="absolute top-3 left-3">
           {isAvailable ? (

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { categories } from "@/data/categories";
-import { Facebook } from "lucide-react";
+import { Facebook, Mail, MessageCircle, Phone, Youtube } from "lucide-react";
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -30,6 +30,11 @@ const socials = [
     label: "TikTok",
     href: "https://www.tiktok.com/@verdantino.com",
     icon: TikTokIcon,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@verdantino",
+    icon: Youtube,
   },
 ];
 
@@ -172,10 +177,40 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            {/* Contact placeholder */}
-            <p className="text-sm text-white/40 italic">
-              Contact details coming soon.
-            </p>
+            {/* Contact details */}
+            <ul className="flex flex-col gap-3" role="list">
+              <li>
+                <a
+                  href="mailto:hello@verdantino.com"
+                  className="inline-flex items-center gap-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <span>hello@verdantino.com</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+94743135906"
+                  aria-label="Call VERDANTINO on 074 313 5906"
+                  className="inline-flex items-center gap-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <span>074 313 5906</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/94743135906"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with VERDANTINO on WhatsApp at 074 313 5906"
+                  className="inline-flex items-center gap-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <span>WhatsApp: 074 313 5906</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

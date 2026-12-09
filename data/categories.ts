@@ -22,7 +22,7 @@ export const categories: Category[] = [
     status: "available",
     href: "/fresh",
     // Replace with real photography: /images/home/fresh.jpg or similar
-    imagePath: "/images/home/fresh.svg",
+    imagePath: "/images/home/fresh-card.jpg",
     imageAlt: "Fresh VERDANTINO microgreens ready for harvest",
   },
   {

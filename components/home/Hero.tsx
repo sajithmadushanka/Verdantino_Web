@@ -95,7 +95,7 @@ export default function Hero() {
           style={{ animationDelay: "0.2s" }}
         >
           <Image
-            src="/images/hero.jpg"
+            src="/images/home/verdantino-main-img.jpg"
             alt="Fresh VERDANTINO microgreens growing in a modern indoor environment"
             fill
             priority

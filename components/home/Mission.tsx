@@ -9,6 +9,7 @@
 
 import SectionHeading from "@/components/ui/SectionHeading";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import Image from "next/image";
 
 export default function Mission() {
   return (
@@ -62,11 +63,16 @@ export default function Mission() {
             Subject: fresh plants, microgreens, or indoor cultivation environment
           */}
           <div className="relative">
-            <ImagePlaceholder
-              label="Mission — Indoor cultivation"
-              aspectRatio="4/3"
-              className="rounded-2xl"
-            />
+            <div className="relative">
+              <Image
+                src="/images/home/verdantino-mission-img.jpg"
+                alt="VERDANTINO indoor cultivation and fresh microgreens"
+                width={800}
+                height={600}
+                className="w-full h-auto rounded-2xl object-cover"
+              />
+            </div>
+
             {/* Subtle accent element */}
             <div
               aria-hidden="true"

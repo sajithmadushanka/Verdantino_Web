@@ -12,6 +12,7 @@
 import Button from "@/components/ui/Button";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 export default function GrowerCTA() {
   return (
@@ -64,11 +65,15 @@ export default function GrowerCTA() {
             Subject: hands harvesting microgreens, or indoor growing setup
           */}
           <div className="relative order-first lg:order-last">
-            <ImagePlaceholder
-              label="Grower — Harvesting microgreens"
-              aspectRatio="4/3"
-              className="rounded-2xl"
+
+            <Image
+              src="/images/home/growing-img.jpg"
+              alt="VERDANTINO indoor cultivation and fresh microgreens"
+              width={800}
+              height={600}
+              className="w-full h-auto rounded-2xl object-cover"
             />
+
             <div
               aria-hidden="true"
               className="absolute -left-3 -bottom-3 h-full w-full rounded-2xl border border-sage/40 -z-10"
