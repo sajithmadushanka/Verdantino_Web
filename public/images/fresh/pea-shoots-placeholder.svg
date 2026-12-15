@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="peaBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F6EC"/>
+      <stop offset="50%" stop-color="#EBEBD8"/>
+      <stop offset="100%" stop-color="#DFE3D2"/>
+    </linearGradient>
+    <linearGradient id="peaStem" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#A8B99A"/>
+      <stop offset="60%" stop-color="#527D43"/>
+      <stop offset="100%" stop-color="#6F9958"/>
+    </linearGradient>
+    <radialGradient id="peaGlow" cx="400" cy="270" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#EBEBD8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#peaBg)"/>
+  <circle cx="400" cy="270" r="320" fill="url(#peaGlow)"/>
+  <circle cx="400" cy="300" r="220" stroke="#527D43" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="4 6"/>
+
+  <!-- Pea Shoots & Tendrils Group -->
+  <g transform="translate(400, 480)">
+    <ellipse cx="0" cy="5" rx="150" ry="16" fill="#382E24" opacity="0.25"/>
+
+    <!-- Left shoot with curling tendril -->
+    <path d="M -50 0 Q -70 -90 -45 -180 Q -30 -250 -60 -310 Q -80 -340 -65 -360 Q -50 -370 -45 -350" stroke="url(#peaStem)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <!-- Left shoot leaflet pairs -->
+    <ellipse cx="-72" cy="-210" rx="20" ry="12" transform="rotate(-35 -72 -210)" fill="#6F9958"/>
+    <ellipse cx="-35" cy="-205" rx="20" ry="12" transform="rotate(30 -35 -205)" fill="#527D43"/>
+    <ellipse cx="-60" cy="-265" rx="18" ry="11" transform="rotate(-30 -60 -265)" fill="#6F9958"/>
+    <ellipse cx="-25" cy="-260" rx="18" ry="11" transform="rotate(25 -25 -260)" fill="#527D43"/>
+
+    <!-- Central Hero Shoot with Signature Tendril Curls -->
+    <path d="M 0 0 Q 10 -100 -5 -200 Q -15 -270 5 -340 Q 20 -380 0 -405 Q -20 -420 -30 -395 Q -35 -370 -15 -375" stroke="url(#peaStem)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Secondary delicate tendril branch -->
+    <path d="M 5 -340 Q 30 -365 45 -355 Q 55 -340 40 -330" stroke="#6F9958" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M 5 -340 Q -15 -355 -25 -345 Q -30 -330 -15 -325" stroke="#6F9958" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Leaflet sets on main shoot -->
+    <ellipse cx="-28" cy="-150" rx="24" ry="14" transform="rotate(-30 -28 -150)" fill="#527D43"/>
+    <ellipse cx="26" cy="-145" rx="24" ry="14" transform="rotate(30 26 -145)" fill="#6F9958"/>
+
+    <ellipse cx="-30" cy="-240" rx="22" ry="13" transform="rotate(-35 -30 -240)" fill="#6F9958"/>
+    <ellipse cx="24" cy="-235" rx="22" ry="13" transform="rotate(28 24 -235)" fill="#527D43"/>
+
+    <ellipse cx="-22" cy="-310" rx="20" ry="12" transform="rotate(-30 -22 -310)" fill="#527D43"/>
+    <ellipse cx="20" cy="-305" rx="20" ry="12" transform="rotate(25 20 -305)" fill="#6F9958"/>
+
+    <!-- Right shoot -->
+    <path d="M 55 0 Q 75 -95 50 -185 Q 35 -255 60 -315 Q 75 -345 90 -335 Q 100 -320 85 -310" stroke="url(#peaStem)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="32" cy="-210" rx="20" ry="12" transform="rotate(-30 32 -210)" fill="#527D43"/>
+    <ellipse cx="68" cy="-205" rx="20" ry="12" transform="rotate(35 68 -205)" fill="#6F9958"/>
+    <ellipse cx="36" cy="-270" rx="18" ry="11" transform="rotate(-25 36 -270)" fill="#527D43"/>
+    <ellipse cx="72" cy="-265" rx="18" ry="11" transform="rotate(30 72 -265)" fill="#6F9958"/>
+
+    <!-- Dew drops -->
+    <circle cx="28" cy="-305" r="3" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="-25" cy="-240" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="2" cy="-390" r="2" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+
+  <!-- Editorial Text Label -->
+  <g transform="translate(400, 545)">
+    <text text-anchor="middle" fill="#527D43" font-family="Georgia, serif" font-size="14" letter-spacing="3" font-weight="600">PEA SHOOTS</text>
+    <text y="20" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="2" font-style="italic">Pisum sativum</text>
+  </g>
+</svg>

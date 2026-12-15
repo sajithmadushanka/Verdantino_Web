@@ -6,7 +6,7 @@ export type CategoryStatus = "available" | "coming-soon";
 
 export interface Category {
   id: string;
-  number: string; 
+  number: string; // e.g. "01"
   name: string; // e.g. "VERDANTINO FRESH"
   shortName: string; // e.g. "Fresh"
   tagline: string;

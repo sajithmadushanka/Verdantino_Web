@@ -1,23 +1,29 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type LogoProps = {
   tone?: "light" | "dark";
   showTagline?: boolean;
+  subBrand?: string;
+  href?: string;
   className?: string;
 };
 
 export default function Logo({
   tone = "dark",
   showTagline = true,
+  subBrand,
+  href = "/",
   className = "",
 }: LogoProps) {
   const isLight = tone === "light";
   const textColor = isLight ? "text-white" : "text-forest";
   const subColor = isLight ? "text-sage" : "text-primary";
+  const displayTagline = subBrand ? subBrand : "ECO INNOVATIONS";
 
   return (
-    <a
-      href="#top"
+    <Link
+      href={href}
       aria-label="VERDANTINO Eco Innovations home"
       className={`group inline-flex items-center gap-3 transition ${className}`}
     >
@@ -38,19 +44,26 @@ export default function Logo({
         />
       </div>
       <div className="flex flex-col text-left">
-        <span
-          className={`font-serif text-xl font-semibold tracking-[0.22em] leading-tight transition-colors ${textColor}`}
-        >
-          VERDANTINO
-        </span>
+        <div className="flex items-center gap-2">
+          <span
+            className={`font-serif text-xl font-semibold tracking-[0.22em] leading-tight transition-colors ${textColor}`}
+          >
+            VERDANTINO
+          </span>
+          {subBrand && (
+            <span className="hidden sm:inline-flex rounded bg-white/20 px-1.5 py-0.5 text-[9px] font-bold tracking-widest uppercase text-white">
+              {subBrand}
+            </span>
+          )}
+        </div>
         {showTagline && (
           <span
             className={`text-[9px] font-semibold tracking-[0.32em] uppercase transition-colors ${subColor}`}
           >
-            ECO INNOVATIONS
+            {displayTagline}
           </span>
         )}
       </div>
-    </a>
+    </Link>
   );
 }

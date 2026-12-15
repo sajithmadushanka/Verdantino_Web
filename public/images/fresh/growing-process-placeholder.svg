@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="procBg" x1="0" y1="0" x2="1000" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F6EC"/>
+      <stop offset="50%" stop-color="#EBEBD8"/>
+      <stop offset="100%" stop-color="#DFE3D2"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F2F2E5" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#242C1B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="500" fill="url(#procBg)"/>
+
+  <!-- Connecting Journey Flow Line -->
+  <line x1="220" y1="210" x2="780" y2="210" stroke="#527D43" stroke-width="2" stroke-dasharray="6 8" opacity="0.4"/>
+
+  <!-- STEP 01: Seed Selection -->
+  <g transform="translate(100, 80)" filter="url(#cardShadow)">
+    <rect width="240" height="290" rx="16" fill="url(#cardGrad)" stroke="#D8DDCC" stroke-width="1.5"/>
+    <!-- Icon Container -->
+    <circle cx="120" cy="90" r="50" fill="#A8B99A" fill-opacity="0.25" stroke="#527D43" stroke-width="1.5"/>
+    <!-- Seed motifs -->
+    <ellipse cx="105" cy="85" rx="12" ry="7" transform="rotate(-30 105 85)" fill="#527D43"/>
+    <ellipse cx="132" cy="80" rx="14" ry="8" transform="rotate(25 132 80)" fill="#6F9958"/>
+    <ellipse cx="120" cy="105" rx="13" ry="8" transform="rotate(75 120 105)" fill="#3A472C"/>
+    <!-- Tiny emerging radical / germ -->
+    <path d="M 142 84 Q 152 82 155 75" stroke="#A8B99A" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- Step number and title -->
+    <text x="120" y="175" text-anchor="middle" fill="#527D43" font-family="Georgia, serif" font-size="12" letter-spacing="3" font-weight="600">01</text>
+    <text x="120" y="205" text-anchor="middle" fill="#242C1B" font-family="Georgia, serif" font-size="16" font-weight="500">Seed Selection</text>
+    <text x="120" y="235" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="0.5">High-germination,</text>
+    <text x="120" y="252" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="0.5">suitable varieties</text>
+  </g>
+
+  <!-- STEP 02: Thoughtful Cultivation -->
+  <g transform="translate(380, 80)" filter="url(#cardShadow)">
+    <rect width="240" height="290" rx="16" fill="url(#cardGrad)" stroke="#527D43" stroke-width="2"/>
+    <!-- Icon Container -->
+    <circle cx="120" cy="90" r="50" fill="#527D43" fill-opacity="0.12" stroke="#527D43" stroke-width="1.5"/>
+    <!-- Tray with sprouting microgreens -->
+    <rect x="85" y="105" width="70" height="12" rx="3" fill="#242C1B"/>
+    <!-- Micro shoots -->
+    <path d="M 98 105 L 98 75 Q 98 68 92 68" stroke="#527D43" stroke-width="2" fill="none"/>
+    <ellipse cx="90" cy="68" rx="6" ry="4" fill="#6F9958"/>
+    <path d="M 120 105 L 120 62 Q 120 54 126 54" stroke="#527D43" stroke-width="2.5" fill="none"/>
+    <ellipse cx="128" cy="54" rx="7" ry="5" fill="#527D43"/>
+    <path d="M 142 105 L 142 72 Q 142 66 148 66" stroke="#C2415C" stroke-width="2" fill="none"/>
+    <ellipse cx="150" cy="65" rx="6" ry="4" fill="#992B45"/>
+    <!-- Light ray / care rays -->
+    <line x1="120" y1="40" x2="120" y2="46" stroke="#527D43" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="102" y1="44" x2="106" y2="49" stroke="#527D43" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="138" y1="44" x2="134" y2="49" stroke="#527D43" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Step number and title -->
+    <text x="120" y="175" text-anchor="middle" fill="#527D43" font-family="Georgia, serif" font-size="12" letter-spacing="3" font-weight="600">02</text>
+    <text x="120" y="205" text-anchor="middle" fill="#242C1B" font-family="Georgia, serif" font-size="16" font-weight="500">Thoughtful Cultivation</text>
+    <text x="120" y="235" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="0.5">Controlled environment &amp;</text>
+    <text x="120" y="252" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="0.5">attentive daily care</text>
+  </g>
+
+  <!-- STEP 03: Fresh Harvest -->
+  <g transform="translate(660, 80)" filter="url(#cardShadow)">
+    <rect width="240" height="290" rx="16" fill="url(#cardGrad)" stroke="#D8DDCC" stroke-width="1.5"/>
+    <!-- Icon Container -->
+    <circle cx="120" cy="90" r="50" fill="#A8B99A" fill-opacity="0.25" stroke="#527D43" stroke-width="1.5"/>
+    <!-- Fresh Cut Shoots & Herb Snips -->
+    <g transform="translate(120, 90)">
+      <!-- Harvest scissors / herb shears -->
+      <line x1="-16" y1="-20" x2="12" y2="10" stroke="#5B6846" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="16" y1="-20" x2="-12" y2="10" stroke="#5B6846" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="-16" cy="-22" r="5" stroke="#5B6846" stroke-width="2" fill="none"/>
+      <circle cx="16" cy="-22" r="5" stroke="#5B6846" stroke-width="2" fill="none"/>
+      <!-- Freshly cut harvest bouquet -->
+      <path d="M -8 15 Q -15 28 -20 25" stroke="#527D43" stroke-width="2" fill="none"/>
+      <ellipse cx="-20" cy="24" rx="6" ry="4" fill="#6F9958"/>
+      <path d="M 0 15 Q 0 30 6 30" stroke="#527D43" stroke-width="2" fill="none"/>
+      <ellipse cx="6" cy="30" rx="6" ry="4" fill="#527D43"/>
+      <path d="M 8 15 Q 16 28 20 25" stroke="#C2415C" stroke-width="2" fill="none"/>
+      <ellipse cx="20" cy="24" rx="6" ry="4" fill="#992B45"/>
+    </g>
+
+    <!-- Step number and title -->
+    <text x="120" y="175" text-anchor="middle" fill="#527D43" font-family="Georgia, serif" font-size="12" letter-spacing="3" font-weight="600">03</text>
+    <text x="120" y="205" text-anchor="middle" fill="#242C1B" font-family="Georgia, serif" font-size="16" font-weight="500">Fresh Harvest</text>
+    <text x="120" y="235" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="0.5">Peak-flavour harvesting &amp;</text>
+    <text x="120" y="252" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="11" letter-spacing="0.5">gentle preparation</text>
+  </g>
+
+  <!-- Bottom Subtitle -->
+  <text x="500" y="430" text-anchor="middle" fill="#5B6846" font-family="system-ui, sans-serif" font-size="12" letter-spacing="1.5">FROM SEED TO TABLE WITH INTEGRITY AND CARE</text>
+</svg>
