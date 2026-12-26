@@ -45,11 +45,7 @@ export default function GrowerCTA() {
             </p>
 
             <div className="mt-10">
-              {/*
-                Link destination: will connect to /education or dedicated growing guide
-                when VERDANTINO EDUCATION launches. Using #ecosystem as interim anchor.
-              */}
-              <Button href="#ecosystem" variant="primary">
+              <Button href="/education" variant="primary">
                 Discover Growing
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>

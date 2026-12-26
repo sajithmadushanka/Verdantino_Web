@@ -39,9 +39,10 @@ const socials = [
 ];
 
 const companyLinks = [
-  { label: "Our Mission", href: "#mission" },
-  { label: "Our Ecosystem", href: "#ecosystem" },
-  { label: "Knowledge", href: "#grower" },
+  { label: "Our Mission", href: "/#mission" },
+  { label: "Our Ecosystem", href: "/#ecosystem" },
+  { label: "Education", href: "/education" },
+  { label: "Knowledge", href: "/#grower" },
 ];
 
 const freshLinks = [
@@ -60,6 +61,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const pathname = usePathname();
   const isFresh = pathname.startsWith("/fresh");
+  const isEducation = pathname.startsWith("/education");
 
   return (
     <footer
@@ -73,16 +75,19 @@ export default function Footer() {
 
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-14">
         {/* Top grid */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10 xl:gap-12">
 
           {/* Brand column */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Logo
-              tone="light"
-              showTagline={true}
-              subBrand={isFresh ? "FRESH" : undefined}
-              href={isFresh ? "/fresh" : "/"}
-            />
+          <div className="min-w-0">
+            <div className="max-w-xs">
+              <Logo
+                tone="light"
+                size="compact"
+                showTagline={true}
+                subBrand={isFresh ? "FRESH" : isEducation ? "EDUCATION" : undefined}
+                href={isFresh ? "/fresh" : isEducation ? "/education" : "/"}
+              />
+            </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
               {isFresh
                 ? "Fresh microgreens, thoughtfully cultivated for everyday meals and professional kitchens."
@@ -91,7 +96,7 @@ export default function Footer() {
           </div>
 
           {/* Fresh / Explore column */}
-          <div>
+          <div className="min-w-0">
             <p className="mb-4 text-xs font-semibold tracking-[0.3em] uppercase text-white/40">
               {isFresh ? "VERDANTINO FRESH" : "Explore"}
             </p>
@@ -127,7 +132,7 @@ export default function Footer() {
           </div>
 
           {/* Orders / Company column */}
-          <div>
+          <div className="min-w-0">
             <p className="mb-4 text-xs font-semibold tracking-[0.3em] uppercase text-white/40">
               {isFresh ? "Orders & Enquiries" : "Company"}
             </p>
@@ -157,7 +162,7 @@ export default function Footer() {
           </div>
 
           {/* Connect column */}
-          <div>
+          <div className="min-w-0">
             <p className="mb-4 text-xs font-semibold tracking-[0.3em] uppercase text-white/40">
               Connect
             </p>
