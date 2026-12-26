@@ -24,6 +24,16 @@ const freshNavLinks = [
   { label: "Fresh Microgreens", href: "/fresh#microgreens" },
   { label: "Our Growing Process", href: "/fresh#process" },
   { label: "Why Verdantino", href: "/fresh#why-fresh" },
+  { label: "Education", href: "/education" },
+  { label: "Contact", href: "#contact" },
+];
+
+const educationNavLinks = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: "Articles", href: "/education#articles" },
+  { label: "Categories", href: "/education#categories" },
+  { label: "Fresh", href: "/fresh" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -32,8 +42,13 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const isFresh = pathname.startsWith("/fresh");
+  const isEducation = pathname.startsWith("/education");
 
-  const currentNavLinks = isFresh ? freshNavLinks : defaultNavLinks;
+  const currentNavLinks = isFresh
+    ? freshNavLinks
+    : isEducation
+      ? educationNavLinks
+      : defaultNavLinks;
   const ctaLabel = isFresh ? "Order Now" : "Explore Fresh";
   const ctaHref = isFresh ? "/fresh#ordering-options" : "/fresh";
 
@@ -62,8 +77,8 @@ export default function Header() {
         <Logo
           tone="light"
           showTagline={true}
-          subBrand={isFresh ? "FRESH" : undefined}
-          href={isFresh ? "/fresh" : "/"}
+          subBrand={isFresh ? "FRESH" : isEducation ? "EDUCATION" : undefined}
+          href={isFresh ? "/fresh" : isEducation ? "/education" : "/"}
         />
 
         {/* Desktop navigation */}

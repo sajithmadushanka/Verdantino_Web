@@ -61,10 +61,9 @@ export const categories: Category[] = [
     tagline: "Knowledge rooted in practice.",
     description:
       "Learn the science and practice of growing through educational resources, practical guides and cultivation knowledge.",
-    status: "coming-soon",
-    href: null,
-    // Replace with real photography: /images/home/education.jpg or similar
-    imagePath: "/images/home/education.svg",
-    imageAlt: "VERDANTINO EDUCATION growing knowledge resources",
+    status: "available",
+    href: "/education",
+    imagePath: "/images/education/microgreens/sunflower-microgreens-harvest.jpg",
+    imageAlt: "VERDANTINO EDUCATION growing knowledge and fresh microgreens",
   },
 ];

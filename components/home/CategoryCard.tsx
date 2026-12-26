@@ -113,7 +113,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
               className="group/cta inline-flex items-center gap-2 text-sm font-medium text-primary transition-gap duration-200 hover:gap-3"
               aria-label={`Explore ${category.name}`}
             >
-              Explore Fresh
+              Explore {category.shortName}
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5"
                 aria-hidden="true"
